@@ -1,0 +1,11 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{ActivityLog,Role,User,Warehouse};
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+class UserController extends Controller
+{
+ public function index(){return view('users',['users'=>User::with('role')->latest()->get(),'roles'=>Role::orderBy('name')->get(),'warehouses'=>Warehouse::orderBy('name')->get(),'permissions'=>\App\Http\Controllers\RoleController::PERMISSIONS]);}
+ public function store(Request $r){$v=$r->validate(['name'=>'required|max:120','email'=>'required|email|unique:users,email','phone'=>'nullable|max:50','password'=>'required|min:10','role_id'=>'required|exists:roles,id','warehouse_scope'=>'nullable|array','warehouse_scope.*'=>'exists:warehouses,id']);$role=Role::findOrFail($v['role_id']);abort_if($role->slug==='super-admin'&&!$r->user()->isSuperAdmin(),403);$user=User::create([...$v,'password'=>Hash::make($v['password']),'warehouse_scope'=>$v['warehouse_scope']??[],'is_active'=>$r->boolean('is_active')]);ActivityLog::create(['user_id'=>$r->user()->id,'action'=>'user.created','subject_type'=>'User','subject_id'=>$user->id,'after_data'=>$user->only('name','email','role_id','warehouse_scope','is_active'),'ip_address'=>$r->ip()]);return back()->with('status','User baru berhasil dibuat.');}
+ public function update(Request $r,User $user){$v=$r->validate(['name'=>'required|max:120','email'=>'required|email|unique:users,email,'.$user->id,'phone'=>'nullable|max:50','password'=>'nullable|min:10','role_id'=>'required|exists:roles,id','warehouse_scope'=>'nullable|array','warehouse_scope.*'=>'exists:warehouses,id']);$role=Role::findOrFail($v['role_id']);abort_if($role->slug==='super-admin'&&!$r->user()->isSuperAdmin(),403);$before=$user->only('name','email','role_id','warehouse_scope','is_active');$payload=collect($v)->except('password')->all();$payload['warehouse_scope']=$v['warehouse_scope']??[];$payload['is_active']=$r->boolean('is_active');if(!empty($v['password']))$payload['password']=Hash::make($v['password']);$user->update($payload);ActivityLog::create(['user_id'=>$r->user()->id,'action'=>'user.updated','subject_type'=>'User','subject_id'=>$user->id,'before_data'=>$before,'after_data'=>$user->fresh()->only('name','email','role_id','warehouse_scope','is_active'),'ip_address'=>$r->ip()]);return back()->with('status','User berhasil diperbarui.');}
+}
