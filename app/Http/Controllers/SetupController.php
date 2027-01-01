@@ -132,7 +132,7 @@ class SetupController extends Controller
         foreach ([
             'business_name'   => 'WarehouseOS Demo',
             'address'         => 'Kawasan Industri Cikupa Mas, Tangerang, Banten',
-            'phone'           => '0851-6359-0027',
+            'phone'           => '0812-0000-0000',
             'business_email'  => 'demo@iyoygraphy.com',
             'tax_id'          => '01.234.567.8-415.000',
             'language'        => 'id',

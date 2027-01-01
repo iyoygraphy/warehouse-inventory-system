@@ -1,5 +1,11 @@
 # Warehouse Inventory & Camera Barcode Scanner
 
+[![CI](https://github.com/iyoygraphy/warehouse-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/iyoygraphy/warehouse-demo/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-warehouse--demo.iyoygraphy.com-111827?style=flat-square&logo=googlechrome&logoColor=white)](https://warehouse-demo.iyoygraphy.com)
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](composer.json)
+
 Laravel 13 warehouse inventory application with Tabler UI, DataTables, Select2, a camera barcode scanner, stock ledger, warehouse scoped access, and white-label settings.
 
 ## Requirements

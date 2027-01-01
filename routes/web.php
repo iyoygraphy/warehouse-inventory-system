@@ -3,12 +3,12 @@ use App\Http\Controllers\{AuthController,DashboardController,LogController,Maste
 use Illuminate\Support\Facades\Route;
 
 Route::get('/install',[SetupController::class,'show'])->name('install');
-Route::post('/install',[SetupController::class,'store'])->name('install.store');
+Route::post('/install',[SetupController::class,'store'])->name('install.store')->middleware('throttle:5,1');
 Route::middleware('installed')->group(function(){
  Route::get('/login',[AuthController::class,'login'])->name('login')->middleware('guest');
- Route::post('/login',[AuthController::class,'authenticate'])->middleware('guest');
+ Route::post('/login',[AuthController::class,'authenticate'])->middleware(['guest','throttle:8,1']);
  Route::get('/forgot-password',[AuthController::class,'forgot'])->name('password.request')->middleware('guest');
- Route::post('/forgot-password',[AuthController::class,'sendReset'])->name('password.email')->middleware('guest');
+ Route::post('/forgot-password',[AuthController::class,'sendReset'])->name('password.email')->middleware(['guest','throttle:5,1']);
  Route::get('/reset-password/{token}',[AuthController::class,'resetForm'])->name('password.reset')->middleware('guest');
  Route::post('/reset-password',[AuthController::class,'reset'])->name('password.update')->middleware('guest');
  Route::middleware('auth')->group(function(){
