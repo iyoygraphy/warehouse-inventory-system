@@ -1,6 +1,6 @@
 # Warehouse Inventory & Camera Barcode Scanner
 
-[![CI](https://github.com/iyoygraphy/warehouse-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/iyoygraphy/warehouse-demo/actions/workflows/ci.yml)
+[![CI](https://github.com/iyoygraphy/warehouse-inventory-system/actions/workflows/ci.yml/badge.svg)](https://github.com/iyoygraphy/warehouse-inventory-system/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-warehouse--demo.iyoygraphy.com-111827?style=flat-square&logo=googlechrome&logoColor=white)](https://warehouse-demo.iyoygraphy.com)
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
